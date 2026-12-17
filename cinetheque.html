@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Cinéthèque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1b1530; --bg2:#251c44; --card:#2f2455; --ink:#fff6e8; --muted:#b9acd9;
+  --accent:#ff6bd6; --accent2:#7cf5ff; --line:#0d0919;
+  --green:#3ddc84; --orange:#ffb02e; --red:#ff4d5e; --star:#ffd23f;
+}
+[data-theme="foret"]{--bg:#0f1f19;--bg2:#163026;--card:#1e4033;--ink:#f1ffe9;--muted:#9fcdb4;--accent:#9dff5c;--accent2:#ffe45c;--line:#06110c}
+[data-theme="ocean"]{--bg:#0b1a2e;--bg2:#10294a;--card:#173a66;--ink:#eaf6ff;--muted:#9bbfe0;--accent:#4dd2ff;--accent2:#ff8a5c;--line:#050d19}
+[data-theme="bonbon"]{--bg:#2a1020;--bg2:#3d1730;--card:#52203f;--ink:#fff0f6;--muted:#e0a8c4;--accent:#ff5fa2;--accent2:#ffd1e6;--line:#14060e}
+[data-theme="lave"]{--bg:#1d0d0a;--bg2:#32140e;--card:#4a1d14;--ink:#fff2e6;--muted:#d9a68f;--accent:#ff7a2f;--accent2:#ffd23f;--line:#0d0402}
+[data-theme="minuit"]{--bg:#0a0a0f;--bg2:#14141f;--card:#1c1c2e;--ink:#f0f0ff;--muted:#9a9ac0;--accent:#8c7bff;--accent2:#5cffc8;--line:#000}
+[data-theme="neon"]{--bg:#08060f;--bg2:#160a2b;--card:#20123d;--ink:#fdf4ff;--muted:#b69bdb;--accent:#ff2fd0;--accent2:#2ff3ff;--line:#000}
+[data-theme="cafe"]{--bg:#1a120d;--bg2:#2a1d15;--card:#3b2a1e;--ink:#fff3e3;--muted:#c9a98c;--accent:#e8a35c;--accent2:#f6e0b5;--line:#0b0604}
+[data-theme="crepuscule"]{--bg:#1a1030;--bg2:#32154a;--card:#4a1f5e;--ink:#fff1f5;--muted:#d2a5c9;--accent:#ff8a4c;--accent2:#ffd36b;--line:#0d0617}
+[data-theme="menthe"]{--bg:#0c1d1d;--bg2:#12302f;--card:#1a4543;--ink:#efffff;--muted:#8fcfc9;--accent:#5cffd0;--accent2:#ff9fbf;--line:#041010}
+[data-theme="sakura"]{--bg:#1d1220;--bg2:#2d1a33;--card:#40264a;--ink:#fff2fb;--muted:#d3a9d8;--accent:#ffa6d5;--accent2:#b6f0c8;--line:#0e0711}
+[data-theme="toxique"]{--bg:#0d1405;--bg2:#1a2608;--card:#26370c;--ink:#f6ffe0;--muted:#aac26b;--accent:#b6ff2e;--accent2:#ff5fd6;--line:#050800}
+[data-theme="glace"]{--bg:#0e1626;--bg2:#17243b;--card:#213253;--ink:#f0f8ff;--muted:#9db6d6;--accent:#a8e6ff;--accent2:#d6b8ff;--line:#060a14}
+[data-theme="rubis"]{--bg:#1c0610;--bg2:#2e0a1b;--card:#44112a;--ink:#fff0f3;--muted:#dba0b2;--accent:#ff3d6e;--accent2:#ffd9a0;--line:#0c0206}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:radial-gradient(circle at 20% 0%,var(--bg2),var(--bg) 60%) fixed;
+  transition:background .5s,color .3s;overflow-x:hidden;
+}
+.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;opacity:.12;background:var(--accent);animation:float 14s ease-in-out infinite}
+.blobs i:nth-child(1){width:260px;height:260px;left:-60px;top:20%}
+.blobs i:nth-child(2){width:180px;height:180px;right:5%;top:10%;background:var(--accent2);animation-delay:-4s}
+.blobs i:nth-child(3){width:320px;height:320px;right:-100px;bottom:5%;animation-delay:-8s}
+.blobs i:nth-child(4){width:120px;height:120px;left:40%;bottom:10%;background:var(--accent2);animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-40px) rotate(20deg) scale(1.08)}}
+
+header{padding:22px 18px 8px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:clamp(8px,2.5vw,26px);animation:bounceIn .9s}
+.logo-txt{display:flex;flex-direction:column;align-items:center}
+.logo-top{font-family:'Bangers',cursive;letter-spacing:5px;font-size:clamp(1rem,3vw,1.5rem);background:var(--accent2);color:var(--line);
+  border:3px solid var(--line);border-radius:10px;padding:0 18px;transform:rotate(-5deg) translateY(10px);box-shadow:3px 3px 0 var(--line);z-index:2}
+h1{font-family:'Bangers',cursive;font-weight:400;font-size:clamp(2.5rem,10.5vw,5.4rem);letter-spacing:4px;line-height:1.05;color:var(--accent);
+  transform:rotate(-2deg);-webkit-text-stroke:6px var(--line);paint-order:stroke fill;
+  text-shadow:4px 5px 0 var(--line),7px 9px 0 var(--accent2),10px 13px 0 var(--line);white-space:nowrap}
+h1 span{display:inline-block;animation:wave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+@keyframes wave{0%,55%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-9px) rotate(-4deg)}}
+.logo-ico{font-size:clamp(2rem,7.5vw,3.8rem);filter:drop-shadow(3px 4px 0 var(--line));animation:wiggle 3s ease-in-out infinite}
+.logo-ico.r{animation-delay:-1.5s}
+.tagline{margin-top:20px;color:var(--muted);font-weight:600;letter-spacing:1.5px;font-size:.95rem}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px;position:sticky;top:0;z-index:20;
+  background:linear-gradient(var(--bg),transparent)}
+.tab,.btn{
+  font:600 1rem 'Fredoka',sans-serif;color:var(--ink);background:var(--card);cursor:pointer;
+  border:3px solid var(--line);border-radius:16px;padding:9px 18px;box-shadow:4px 4px 0 var(--line);
+  transition:transform .12s,box-shadow .12s,background .2s;
+}
+.tab:hover,.btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 var(--line)}
+.tab:active,.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.tab.on{background:var(--accent);color:var(--line)}
+.btn.primary{background:var(--accent);color:var(--line)}
+.btn.alt{background:var(--accent2);color:var(--line)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.small{padding:5px 12px;font-size:.85rem;border-radius:12px;box-shadow:3px 3px 0 var(--line)}
+
+main{max-width:1200px;margin:0 auto;padding:10px 16px 60px}
+.page{display:none}.page.on{display:block;animation:pageIn .45s}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px)}}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.stat{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:6px 14px;box-shadow:3px 3px 0 var(--line);font-weight:600;display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);flex:none}
+.dot.vu{background:var(--green)}.dot.encours{background:var(--orange)}.dot.avoir{background:var(--red)}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,select{font:500 1rem 'Fredoka',sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);
+  border-radius:14px;padding:9px 14px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.35);outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--accent)}
+input::placeholder{color:var(--muted)}
+.toolbar input[type=text],.toolbar input[type=search]{flex:1;min-width:180px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font:600 .9rem 'Fredoka';cursor:pointer;color:var(--ink);background:var(--card);border:3px solid var(--line);
+  border-radius:99px;padding:5px 14px;box-shadow:2px 2px 0 var(--line);transition:.15s;display:flex;gap:6px;align-items:center}
+.chip:hover{transform:translateY(-2px) rotate(-2deg)}
+.chip.on{background:var(--accent2);color:var(--line)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.card{
+  background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:5px 5px 0 var(--line);
+  overflow:hidden;display:flex;flex-direction:column;animation:pop .5s backwards;transition:transform .2s,box-shadow .2s;position:relative
+}
+.card:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:8px 10px 0 var(--line)}
+@keyframes pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+.poster{aspect-ratio:2/3;background:var(--bg);position:relative;border-bottom:3px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .poster img{transform:scale(1.07)}
+.poster .ph{font-size:3.2rem;animation:wiggle 3s infinite}
+.badge{position:absolute;top:8px;left:8px;background:var(--accent);color:var(--line);font-weight:700;font-size:.72rem;
+  padding:2px 9px;border:2.5px solid var(--line);border-radius:99px;box-shadow:2px 2px 0 var(--line)}
+.tools{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:5px;opacity:0;transform:translateX(10px);transition:.2s}
+.card:hover .tools,.card:focus-within .tools{opacity:1;transform:none}
+.tools button{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);cursor:pointer;font-size:.9rem;box-shadow:2px 2px 0 var(--line);transition:.15s}
+.tools button:hover{transform:scale(1.2) rotate(10deg)}
+@media(hover:none){.tools{opacity:1;transform:none}}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.title{font-weight:600;line-height:1.15;font-size:.98rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.year{color:var(--muted);font-size:.8rem}
+.status{display:flex;gap:7px;align-items:center}
+.status button{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);cursor:pointer;opacity:.35;transition:.18s;padding:0}
+.status button.vu{background:var(--green)}.status button.encours{background:var(--orange)}.status button.avoir{background:var(--red)}
+.status button:hover{opacity:.8;transform:scale(1.2)}
+.status button.on{opacity:1;transform:scale(1.25);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink);animation:bump .35s}
+.status small{margin-left:4px;font-size:.78rem;color:var(--muted);font-weight:500}
+@keyframes bump{50%{transform:scale(1.6)}}
+.stars{display:flex;gap:1px;margin-top:auto}
+.stars button{background:none;border:none;cursor:pointer;font-size:1.45rem;line-height:1;padding:0 1px;color:#000;opacity:.3;
+  -webkit-text-stroke:1.5px var(--line);transition:transform .15s}
+.stars button.on{color:var(--star);opacity:1}
+.stars button:hover{transform:scale(1.35) rotate(-12deg)}
+.stars button.pop{animation:starpop .45s}
+@keyframes starpop{0%{transform:scale(1)}40%{transform:scale(1.7) rotate(25deg)}100%{transform:scale(1)}}
+
+.empty{text-align:center;padding:50px 10px;color:var(--muted);font-size:1.1rem}
+.empty b{font-size:3.5rem;display:block;animation:wiggle 2.5s infinite}
+
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px;margin-top:10px}
+.add-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.add-row .status button{opacity:.9}
+.added{color:var(--green);font-weight:700;font-size:.9rem}
+.loader{text-align:center;padding:30px;font-size:2rem;animation:wiggle 1s infinite}
+.note{background:var(--card);border:3px dashed var(--accent2);border-radius:16px;padding:12px 16px;margin:10px 0;color:var(--muted)}
+
+.panel{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:5px 5px 0 var(--line);padding:18px;margin-bottom:20px}
+.panel h2{font-family:'Bangers';letter-spacing:2px;font-size:1.7rem;color:var(--accent);margin-bottom:10px;text-shadow:2px 2px 0 var(--line)}
+.panel p{color:var(--muted);margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:200px}
+.themes{display:flex;gap:12px;flex-wrap:wrap}
+.theme{width:92px;cursor:pointer;text-align:center;font-weight:600;font-size:.85rem;background:none;border:none;color:var(--ink);font-family:inherit}
+.theme .sw{height:52px;border-radius:14px;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);margin-bottom:6px;transition:.2s;display:flex;overflow:hidden}
+.theme .sw i{flex:1}
+.theme:hover .sw{transform:translateY(-4px) rotate(-3deg)}
+.theme.on .sw{outline:4px solid var(--ink);outline-offset:2px;transform:scale(1.08)}
+
+dialog{border:3px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:20px;max-width:420px;width:92%;
+  box-shadow:8px 8px 0 var(--line);font-family:'Fredoka'}
+dialog[open]{animation:bounceIn .4s}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+dialog h3{font-family:'Bangers';letter-spacing:2px;font-size:1.6rem;color:var(--accent);margin-bottom:12px}
+dialog label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+dialog input,dialog select{width:100%}
+.dlg-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--accent);color:var(--line);
+  font-weight:700;border:3px solid var(--line);border-radius:16px;padding:10px 20px;box-shadow:4px 4px 0 var(--line);z-index:99;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.fab{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;font-size:2rem;z-index:30;padding:0;display:grid;place-items:center;
+  animation:wiggle 3s infinite}
+</style>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i><i></i></div>
+
+<header>
+  <div class="logo">
+    <span class="logo-ico">🎬</span>
+    <div class="logo-txt">
+      <div class="logo-top">MA</div>
+      <h1 id="logoTitle">CINÉTHÈQUE</h1>
+    </div>
+    <span class="logo-ico r">🍿</span>
+  </div>
+  <p class="tagline">Films · Séries · Animés · Manga · Manhwa</p>
+</header>
+
+<nav>
+  <button class="tab on" data-page="coll">📚 Ma collection</button>
+  <button class="tab" data-page="search">🔍 Recherche</button>
+  <button class="tab" data-page="settings">⚙️ Réglages</button>
+</nav>
+
+<main>
+  <!-- COLLECTION -->
+  <section class="page on" id="page-coll">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input type="search" id="filterText" placeholder="🔎 Filtrer ma collection…">
+      <select id="sortBy">
+        <option value="added">Plus récents</option>
+        <option value="title">Titre A→Z</option>
+        <option value="rating">Meilleures notes</option>
+        <option value="year">Année</option>
+      </select>
+    </div>
+    <div class="chips" id="typeChips"></div>
+    <div class="chips" id="statusChips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- RECHERCHE -->
+  <section class="page" id="page-search">
+    <form class="toolbar" id="searchForm">
+      <input type="search" id="q" placeholder="Cherche un film, une série, un animé, un manga…" autocomplete="off">
+      <select id="qType">
+        <option value="all">Tout</option>
+        <option value="film">🎬 Films</option>
+        <option value="serie">📺 Séries</option>
+        <option value="anime">⛩️ Animés</option>
+        <option value="manga">📖 Manga</option>
+        <option value="manhwa">🇰🇷 Manhwa</option>
+      </select>
+      <button class="btn primary" type="submit">Chercher !</button>
+    </form>
+    <div id="searchNote"></div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <!-- RÉGLAGES -->
+  <section class="page" id="page-settings">
+    <div class="panel">
+      <h2>🎨 Thèmes</h2>
+      <div class="themes" id="themes"></div>
+    </div>
+    <div class="panel">
+      <h2>🔑 Clé API TMDb (v3)</h2>
+      <p>Utilisée pour les affiches et la recherche de films / séries. Elle reste stockée uniquement dans ton navigateur. Les animés et mangas passent par AniList (sans clé).</p>
+      <div class="row">
+        <input type="password" id="apiKey" placeholder="Colle ta clé API v3 ici" autocomplete="off">
+        <button class="btn primary" id="saveKey">Enregistrer</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>💾 Sauvegarde</h2>
+      <p>Exporte ta cinéthèque dans un fichier, puis importe-le sur un autre appareil.</p>
+      <div class="row" style="margin-bottom:12px">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="exportKey" style="min-width:0;width:auto"> Inclure ma clé API dans l'export</label>
+      </div>
+      <div class="row">
+        <button class="btn alt" id="btnExport">⬇️ Exporter</button>
+        <button class="btn primary" id="btnImport">⬆️ Importer</button>
+        <input type="file" id="fileImport" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🧹 Zone dangereuse</h2>
+      <button class="btn danger" id="btnClear">Tout effacer</button>
+    </div>
+  </section>
+</main>
+
+<button class="btn primary fab" id="fabAdd" title="Ajouter à la main">＋</button>
+
+<dialog id="dlgItem">
+  <form method="dialog" id="itemForm">
+    <h3 id="dlgTitle">Ajouter</h3>
+    <label>Titre</label><input id="fTitle" required>
+    <label>Type</label>
+    <select id="fType">
+      <option value="film">🎬 Film</option><option value="serie">📺 Série</option>
+      <option value="anime">⛩️ Animé</option><option value="manga">📖 Manga</option><option value="manhwa">🇰🇷 Manhwa</option>
+    </select>
+    <label>Année</label><input id="fYear" type="number" min="1850" max="2100" placeholder="2024">
+    <label>Lien de l'affiche (URL)</label><input id="fPoster" type="url" placeholder="https://…/affiche.jpg">
+    <div class="dlg-btns">
+      <button type="button" class="btn danger small" id="fDelete" hidden>🗑️ Supprimer</button>
+      <button type="button" class="btn small" id="fCancel">Annuler</button>
+      <button type="submit" class="btn primary small">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const TYPES={film:{l:'Film',e:'🎬'},serie:{l:'Série',e:'📺'},anime:{l:'Animé',e:'⛩️'},manga:{l:'Manga',e:'📖'},manhwa:{l:'Manhwa',e:'🇰🇷'}};
+const STATUS={vu:'Vu',encours:'En cours',avoir:'À voir'};
+const THEMES={nuit:'Nuit',foret:'Forêt',ocean:'Océan',bonbon:'Bonbon',lave:'Lave',minuit:'Minuit',neon:'Néon',cafe:'Café',crepuscule:'Crépuscule',menthe:'Menthe',sakura:'Sakura',toxique:'Toxique',glace:'Glace',rubis:'Rubis'};
+const TMDB_IMG='https://image.tmdb.org/t/p/w342';
+
+let items=[],settings={theme:'nuit',apiKey:''};
+let fType='all',fStatus='all',editingId=null;
+
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+
+/* ---------- stockage ---------- */
+function load(){
+  try{items=JSON.parse(localStorage.getItem('cine_items'))||[]}catch{items=[]}
+  try{settings={...settings,...JSON.parse(localStorage.getItem('cine_settings'))}}catch{}
+}
+function save(){
+  try{localStorage.setItem('cine_items',JSON.stringify(items));localStorage.setItem('cine_settings',JSON.stringify(settings))}
+  catch{toast('⚠️ Impossible de sauvegarder')}
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2300)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- thèmes ---------- */
+function applyTheme(){
+  document.documentElement.dataset.theme=settings.theme;
+  document.querySelectorAll('.theme').forEach(b=>b.classList.toggle('on',b.dataset.t===settings.theme));
+}
+function buildThemes(){
+  const box=$('#themes');box.innerHTML='';
+  for(const [k,n] of Object.entries(THEMES)){
+    const b=el('button','theme');b.dataset.t=k;
+    const sw=el('div','sw');
+    const probe=document.createElement('div');probe.dataset.theme=k;document.body.appendChild(probe);
+    const cs=getComputedStyle(probe);
+    [cs.getPropertyValue('--bg'),cs.getPropertyValue('--card'),cs.getPropertyValue('--accent'),cs.getPropertyValue('--accent2')]
+      .forEach(c=>{const i=document.createElement('i');i.style.background=c.trim();sw.appendChild(i)});
+    probe.remove();
+    b.append(sw,el('div',null,n));
+    b.onclick=()=>{settings.theme=k;applyTheme();save()};
+    box.appendChild(b);
+  }
+}
+
+/* ---------- onglets ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+t.dataset.page));
+  if(t.dataset.page==='search')$('#q').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- collection ---------- */
+function buildChips(){
+  const tc=$('#typeChips');tc.innerHTML='';
+  [['all','✨ Tout'],...Object.entries(TYPES).map(([k,v])=>[k,v.e+' '+v.l])].forEach(([k,l])=>{
+    const c=el('button','chip'+(fType===k?' on':''),l);c.onclick=()=>{fType=k;buildChips();render()};tc.appendChild(c)});
+  const sc=$('#statusChips');sc.innerHTML='';
+  const a=el('button','chip'+(fStatus==='all'?' on':''),'Tous les statuts');a.onclick=()=>{fStatus='all';buildChips();render()};sc.appendChild(a);
+  Object.entries(STATUS).forEach(([k,l])=>{
+    const c=el('button','chip'+(fStatus===k?' on':''));c.append(el('span','dot '+k),document.createTextNode(l));
+    c.onclick=()=>{fStatus=k;buildChips();render()};sc.appendChild(c)});
+}
+
+function starsEl(item,onChange){
+  const s=el('div','stars');
+  for(let n=1;n<=5;n++){
+    const b=el('button',n<=item.rating?'on':'','★');b.title=n+' / 5';
+    b.onclick=e=>{e.stopPropagation();
+      const v=item.rating===n?0:n;item.rating=v;save();
+      [...s.children].forEach((x,i)=>{x.classList.toggle('on',i<v)});
+      b.classList.remove('pop');void b.offsetWidth;if(v)b.classList.add('pop');
+      onChange&&onChange();updateStats()};
+    s.appendChild(b);
+  }
+  return s;
+}
+function statusEl(item,onPick){
+  const w=el('div','status');
+  const lab=el('small',null,STATUS[item.status]);
+  Object.keys(STATUS).forEach(k=>{
+    const b=el('button',k+(item.status===k?' on':''));b.title=STATUS[k];
+    b.onclick=e=>{e.stopPropagation();item.status=k;save();
+      w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));lab.textContent=STATUS[k];
+      onPick&&onPick();updateStats()};
+    w.appendChild(b);
+  });
+  w.appendChild(lab);return w;
+}
+function posterEl(src,type){
+  const p=el('div','poster');
+  const ph=()=>{p.querySelector('img')?.remove();p.appendChild(el('div','ph',TYPES[type]?.e||'🎞️'))};
+  if(src){const i=new Image();i.loading='lazy';i.alt='';i.src=src;i.onerror=ph;p.appendChild(i)}else ph();
+  return p;
+}
+
+function render(){
+  const g=$('#grid');g.innerHTML='';
+  const txt=$('#filterText').value.trim().toLowerCase();
+  let list=items.filter(i=>(fType==='all'||i.type===fType)&&(fStatus==='all'||i.status===fStatus)&&(!txt||i.title.toLowerCase().includes(txt)));
+  const sort=$('#sortBy').value;
+  list.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'fr'):sort==='rating'?b.rating-a.rating:sort==='year'?(b.year||0)-(a.year||0):b.added-a.added);
+  if(!list.length){
+    const e=el('div','empty');e.append(el('b',null,items.length?'🕵️':'🍿'),
+      document.createTextNode(items.length?'Rien ne correspond à ce filtre.':'Ta cinéthèque est vide ! Va dans « Recherche » pour ajouter des titres.'));
+    g.className='';g.appendChild(e);updateStats();return;
+  }
+  g.className='grid';
+  list.forEach((it,idx)=>{
+    const c=el('div','card');c.style.animationDelay=Math.min(idx*35,600)+'ms';
+    const p=posterEl(it.poster,it.type);
+    p.appendChild(el('span','badge',TYPES[it.type].e+' '+TYPES[it.type].l));
+    const tools=el('div','tools');
+    const eb=el('button',null,'✏️');eb.title='Modifier';eb.onclick=()=>openEdit(it.id);
+    const db=el('button',null,'🗑️');db.title='Supprimer';db.onclick=()=>{if(confirm('Supprimer « '+it.title+' » ?')){items=items.filter(x=>x.id!==it.id);save();render();toast('Supprimé 👋')}};
+    tools.append(eb,db);p.appendChild(tools);
+    const info=el('div','info');
+    info.append(el('div','title',it.title),el('div','year',it.year||'—'),statusEl(it,()=>{if(fStatus!=='all')setTimeout(render,350)}),starsEl(it));
+    c.append(p,info);g.appendChild(c);
+  });
+  updateStats();
+}
+function updateStats(){
+  const s=$('#stats');s.innerHTML='';
+  const t=el('div','stat','📦 '+items.length+' titres');s.appendChild(t);
+  Object.entries(STATUS).forEach(([k,l])=>{const d=el('div','stat');d.append(el('span','dot '+k),document.createTextNode(items.filter(i=>i.status===k).length+' '+l.toLowerCase()));s.appendChild(d)});
+  const rated=items.filter(i=>i.rating>0);
+  if(rated.length)s.appendChild(el('div','stat','⭐ moyenne '+(rated.reduce((a,b)=>a+b.rating,0)/rated.length).toFixed(1)));
+}
+$('#filterText').oninput=render;$('#sortBy').onchange=render;
+
+/* ---------- ajout / édition manuelle ---------- */
+const dlg=$('#dlgItem');
+function openAdd(){editingId=null;$('#dlgTitle').textContent='Ajouter à la main';$('#itemForm').reset();$('#fDelete').hidden=true;dlg.showModal()}
+function openEdit(id){
+  const it=items.find(x=>x.id===id);if(!it)return;editingId=id;
+  $('#dlgTitle').textContent='Modifier';
+  $('#fTitle').value=it.title;$('#fType').value=it.type;$('#fYear').value=it.year||'';$('#fPoster').value=it.poster||'';
+  $('#fDelete').hidden=false;dlg.showModal();
+}
+$('#fabAdd').onclick=openAdd;
+$('#fCancel').onclick=()=>dlg.close();
+$('#fDelete').onclick=()=>{if(confirm('Supprimer ce titre ?')){items=items.filter(x=>x.id!==editingId);save();render();dlg.close()}};
+$('#itemForm').onsubmit=e=>{
+  const data={title:$('#fTitle').value.trim(),type:$('#fType').value,year:parseInt($('#fYear').value)||null,poster:$('#fPoster').value.trim()};
+  if(!data.title)return;
+  if(editingId){Object.assign(items.find(x=>x.id===editingId),data);toast('Modifié ✨')}
+  else{items.unshift({id:uid(),...data,status:'avoir',rating:0,src:'manual',srcId:null,added:Date.now()});toast('Ajouté 🎉')}
+  save();render();
+};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- recherche ---------- */
+async function tmdb(kind,query){
+  const key=settings.apiKey;if(!key)return null;
+  const u=`https://api.themoviedb.org/3/search/${kind}?api_key=${encodeURIComponent(key)}&language=fr-FR&include_adult=false&query=${encodeURIComponent(query)}`;
+  const r=await fetch(u);if(!r.ok)throw new Error('TMDb '+r.status);
+  const j=await r.json();
+  return j.results.slice(0,20).map(m=>({
+    type:kind==='movie'?'film':'serie',src:'tmdb',srcId:kind+':'+m.id,
+    title:m.title||m.name,year:parseInt((m.release_date||m.first_air_date||'').slice(0,4))||null,
+    poster:m.poster_path?TMDB_IMG+m.poster_path:''
+  }));
+}
+async function anilist(kind,query){
+  const mt=kind==='anime'?'ANIME':'MANGA';
+  const country=kind==='manga'?',countryOfOrigin:JP':kind==='manhwa'?',countryOfOrigin:KR':'';
+  const gql=`query($s:String){Page(perPage:20){media(search:$s,type:${mt}${country},sort:SEARCH_MATCH){id title{romaji english} startDate{year} coverImage{large}}}}`;
+  const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:gql,variables:{s:query}})});
+  if(!r.ok)throw new Error('AniList '+r.status);
+  const j=await r.json();
+  return (j.data?.Page?.media||[]).map(m=>({
+    type:kind,src:'anilist',srcId:kind+':'+m.id,title:m.title.english||m.title.romaji,year:m.startDate?.year||null,poster:m.coverImage?.large||''
+  }));
+}
+async function doSearch(q,type){
+  const res=$('#results'),note=$('#searchNote');
+  res.innerHTML='';note.innerHTML='';
+  res.className='';res.appendChild(el('div','loader','🍿 Recherche en cours…'));
+  const jobs=[];
+  const want=k=>type==='all'||type===k;
+  if(want('film'))jobs.push(['TMDb (films)',tmdb('movie',q)]);
+  if(want('serie'))jobs.push(['TMDb (séries)',tmdb('tv',q)]);
+  if(want('anime'))jobs.push(['AniList (animés)',anilist('anime',q)]);
+  if(want('manga'))jobs.push(['AniList (manga)',anilist('manga',q)]);
+  if(want('manhwa'))jobs.push(['AniList (manhwa)',anilist('manhwa',q)]);
+  const settled=await Promise.allSettled(jobs.map(j=>j[1]));
+  let all=[],errors=[],noKey=false;
+  settled.forEach((s,i)=>{
+    if(s.status==='fulfilled'){if(s.value===null)noKey=true;else all=all.concat(s.value)}
+    else errors.push(jobs[i][0]);
+  });
+  if(noKey)note.appendChild(el('div','note','🔑 Pas de clé TMDb : les films et séries ne sont pas cherchés. Ajoute ta clé dans Réglages, ou ajoute-les à la main avec le bouton ＋ (avec un lien d\'affiche).'));
+  if(errors.length)note.appendChild(el('div','note','⚠️ Erreur de connexion : '+errors.join(', ')+'. Vérifie ta clé API ou ta connexion.'));
+  res.innerHTML='';
+  if(!all.length){const e=el('div','empty');e.append(el('b',null,'🤷'),document.createTextNode('Aucun résultat.'));res.className='';res.appendChild(e);return}
+  res.className='results';
+  all.forEach((r,idx)=>{
+    const c=el('div','card');c.style.animationDelay=Math.min(idx*30,500)+'ms';
+    const p=posterEl(r.poster,r.type);p.appendChild(el('span','badge',TYPES[r.type].e+' '+TYPES[r.type].l));
+    const info=el('div','info');info.append(el('div','title',r.title),el('div','year',r.year||'—'));
+    const row=el('div','add-row');
+    const refresh=()=>{
+      row.innerHTML='';
+      const ex=items.find(x=>x.src===r.src&&x.srcId===r.srcId);
+      if(ex){row.appendChild(el('span','added','✓ Dans ta collection'))}
+      else{
+        row.appendChild(el('small',null,'Ajouter :'));
+        const st=el('div','status');
+        Object.keys(STATUS).forEach(k=>{
+          const b=el('button',k);b.title='Ajouter comme « '+STATUS[k]+' »';
+          b.onclick=()=>{items.unshift({id:uid(),title:r.title,type:r.type,year:r.year,poster:r.poster,status:k,rating:0,src:r.src,srcId:r.srcId,added:Date.now()});save();toast('Ajouté 🎉');refresh();render()};
+          st.appendChild(b)});
+        row.appendChild(st);
+      }
+    };
+    refresh();info.appendChild(row);c.append(p,info);res.appendChild(c);
+  });
+}
+$('#searchForm').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)doSearch(q,$('#qType').value)};
+
+/* ---------- réglages ---------- */
+$('#saveKey').onclick=()=>{settings.apiKey=$('#apiKey').value.trim();save();toast(settings.apiKey?'Clé enregistrée 🔑':'Clé supprimée')};
+$('#btnExport').onclick=()=>{
+  const out={app:'cinetheque',version:1,exported:new Date().toISOString(),items,settings:{theme:settings.theme}};
+  if($('#exportKey').checked)out.settings.apiKey=settings.apiKey;
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='cinetheque-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Export téléchargé ⬇️');
+};
+$('#btnImport').onclick=()=>$('#fileImport').click();
+$('#fileImport').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!Array.isArray(d.items))throw 0;
+    const replace=confirm('Importer '+d.items.length+' titres.\n\nOK = REMPLACER ma collection actuelle\nAnnuler = FUSIONNER avec l\'existante');
+    const clean=d.items.filter(i=>i&&i.title&&TYPES[i.type]).map(i=>({id:i.id||uid(),title:String(i.title),type:i.type,year:i.year||null,poster:i.poster||'',
+      status:STATUS[i.status]?i.status:'avoir',rating:Math.min(5,Math.max(0,+i.rating||0)),src:i.src||'manual',srcId:i.srcId||null,added:i.added||Date.now()}));
+    if(replace)items=clean;
+    else clean.forEach(n=>{const ex=items.find(x=>x.id===n.id||(n.srcId&&x.src===n.src&&x.srcId===n.srcId));if(ex)Object.assign(ex,n);else items.push(n)});
+    if(d.settings?.theme&&THEMES[d.settings.theme])settings.theme=d.settings.theme;
+    if(d.settings?.apiKey){settings.apiKey=d.settings.apiKey;$('#apiKey').value=settings.apiKey}
+    save();applyTheme();render();toast('Import réussi 🎉');
+  }catch{toast('❌ Fichier invalide')}
+  e.target.value='';
+};
+$('#btnClear').onclick=()=>{if(confirm('Effacer TOUTE ta collection ? (pense à exporter avant !)')){items=[];save();render();toast('Collection vidée')}};
+
+/* ---------- init ---------- */
+load();buildThemes();applyTheme();buildChips();render();
+$('#apiKey').value=settings.apiKey||'';
+(()=>{const h=$('#logoTitle'),t=h.textContent;h.setAttribute('aria-label',t);h.textContent='';
+  [...t].forEach((ch,i)=>{const s=el('span',null,ch);s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');h.appendChild(s)})})();
+</script>
+</body>
+</html>
