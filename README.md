@@ -1,5 +1,4 @@
 # Cinematheque
-# 🎬 Ma Cinéthèque
 
 Une cinéthèque personnelle au style cartoon pour suivre tout ce que tu as vu, ce que tu regardes et ce que tu veux voir : **films, séries, animés, manga et manhwa**.
 
@@ -40,7 +39,7 @@ Une connexion Internet est nécessaire pour la recherche et l'affichage des affi
 - Les titres déjà présents sont signalés.
 
 ### ➕ Ajout manuel
-- Bouton **＋** en bas à droite pour ajouter un titre à la main.
+- Bouton **+** en bas à droite pour ajouter un titre à la main.
 - Tu peux fournir **un lien d'affiche (URL)** quand TMDb n'en a pas.
 - Le lien d'affiche reste modifiable via ✏️ sur la carte.
 
@@ -49,7 +48,7 @@ Une connexion Internet est nécessaire pour la recherche et l'affichage des affi
 Le thème choisi est mémorisé et inclus dans l'export.
 
 ### 💾 Export / Import
-- **Exporter** : télécharge un fichier `cinetheque-AAAA-MM-JJ.json`.
+- **Exporter** : télécharge un fichier `cinetheque-Année-Mois-Jour.json`.
 - **Importer** : charge ce fichier sur un autre appareil, avec le choix de **remplacer** ou **fusionner** avec la collection existante.
 - Case à cocher pour inclure (ou non) ta clé API dans l'export.
 
@@ -80,17 +79,6 @@ Sans clé, la recherche de films et séries est désactivée, mais tu peux toujo
 - Polices : *Bangers* et *Fredoka* (Google Fonts, avec repli sur les polices système hors ligne).
 - Format d'export : JSON (`{ app, version, exported, items[], settings }`).
 - Chaque titre contient : `id`, `title`, `type`, `year`, `poster`, `status` (`vu`, `encours`, `avoir`), `rating` (0 à 5), `src`, `srcId`, `added`.
-
----
-
-## ❓ Problèmes fréquents
-
-| Problème | Solution |
-|---|---|
-| Aucun film/série dans la recherche | Vérifie que la clé API TMDb v3 est enregistrée dans Réglages. |
-| Message « Erreur de connexion » | Vérifie ta connexion et ta clé ; AniList ou TMDb peuvent être temporairement indisponibles. |
-| Une affiche ne s'affiche pas | Modifie le titre (✏️) et colle un lien direct vers une image (`.jpg`, `.png`…). |
-| Collection vide sur un autre appareil | C'est normal : exporte depuis le premier appareil, puis importe le fichier. |
 
 ---
 
